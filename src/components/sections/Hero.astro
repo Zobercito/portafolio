@@ -1,5 +1,4 @@
 ---
-import NameTypewriter from "../NameTypewriter";
 import GithubPreviewButton from "../GithubPreviewButton.astro";
 import SocialButton from "../SocialButton.astro";
 import type { SocialLink } from "../../types/portfolio";
@@ -22,12 +21,47 @@ const { firstName, lastName, role, tagline, socialLinks } = Astro.props;
   class="relative h-svh xl:h-screen w-full flex flex-col justify-center px-6 sm:px-10 md:px-24 xl:px-6 max-w-5xl mx-auto"
 >
   <div class="pt-20 sm:pt-24 pb-10 sm:pb-16">
-    <NameTypewriter
-      client:idle
-      firstName={firstName}
-      lastName={lastName}
-      speed={80}
-    />
+    <div>
+      <div class="h-6 mb-1 sm:mb-2 ml-1 sm:ml-2">
+        <span
+          class="fade-in-late inline-flex items-center gap-2 text-[0.7rem] sm:text-xs tracking-[0.22em] uppercase text-zinc-300"
+        >
+          <span class="status-dot" aria-hidden="true"></span>
+          Disponible para trabajar
+        </span>
+      </div>
+
+      <h1 class="mb-6 sm:mb-8 leading-[1.05] tracking-tight">
+        <span class="block text-[clamp(2.8rem,9vw,7rem)] font-semibold text-zinc-100 relative w-fit">
+          {firstName}
+        </span>
+        <span class="block text-[clamp(2.8rem,9vw,7rem)] font-semibold text-zinc-300 relative w-fit">
+          {lastName}
+          <span aria-hidden="true" class="cursor blinking absolute -right-[0.6em] top-0">_</span>
+        </span>
+      </h1>
+
+      <a
+        href="#about"
+        data-goto="1"
+        aria-label="Ir a Sobre mí"
+        class="fade-in-late absolute bottom-8 sm:bottom-12 left-1/2 transform -translate-x-1/2 z-40 bg-transparent border-none p-0 group"
+      >
+        <svg
+          class="down-arrow group-hover:text-zinc-100 transition-colors duration-200"
+          width="32"
+          height="32"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </div>
 
     <span
       class="block text-zinc-400 font-medium text-sm sm:text-base tracking-widest uppercase mb-4 sm:mb-5 ml-1 sm:ml-2 animate-fade-up delay-3"
@@ -112,4 +146,15 @@ const { firstName, lastName, role, tagline, socialLinks } = Astro.props;
     </div>
 
   </div>
+
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-goto]').forEach((el) => {
+      el.addEventListener('click', (event) => {
+        const index = Number(el.dataset.goto);
+        if (!Number.isFinite(index)) return;
+        event.preventDefault();
+        window.dispatchEvent(new CustomEvent('portfolio:navigate', { detail: index }));
+      });
+    });
+  </script>
 </section>

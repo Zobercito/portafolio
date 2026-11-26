@@ -113,6 +113,11 @@
   animation: statusFadeIn 0.35s ease forwards;
 }
 
+.fade-in-late {
+  opacity: 0;
+  animation: statusFadeIn 0.35s ease 1s forwards;
+}
+
 .status-dot {
   width: 0.55rem;
   height: 0.55rem;
