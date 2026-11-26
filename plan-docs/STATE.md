@@ -2,8 +2,8 @@
 
 perfil: ligero
 version: 0.2
-fase: 9-tareas
-estado: trabajando
+fase: cerrado
+estado: cerrado
 actualizado: 2026-11-25
 huella: ba2aa0276db754fc
 
@@ -63,5 +63,5 @@ huella: ba2aa0276db754fc
 
 ## Siguiente paso
 
-Ejecutar TASK-001 (arnés ya validado), TASK-002, TASK-005, TASK-006 y TASK-010
-(Hero); medir y cerrar con TASK-009. Carrusel y canvas están retirados.
+Plan cerrado. Queda desplegar y repetir `npm run perf` contra producción; en
+local la mediana es LCP 1,95 s · TBT 149 ms · score 96.

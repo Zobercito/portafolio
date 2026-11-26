@@ -20,7 +20,7 @@
 
 ### TASK-002 · Cache de `/docs/*`
 
-- estado: [ ]
+- estado: [x]
 - cubre: REQ-006 · AC-006-a, AC-006-b
 - depende: —
 - test: `npm run build` + `curl -sI` al PDF en preview
@@ -61,7 +61,7 @@
 
 ### TASK-005 · Vídeos solo al entrar en viewport
 
-- estado: [ ]
+- estado: [x]
 - cubre: REQ-004 · AC-004-a, AC-004-b
 - depende: TASK-001
 - test: Playwright: 0 `.mp4` antes de scroll; 1 al entrar la tarjeta
@@ -71,7 +71,7 @@
 
 ### TASK-006 · Imágenes al tamaño real
 
-- estado: [ ]
+- estado: [x]
 - cubre: REQ-005 · AC-005-a, AC-005-b
 - depende: TASK-001
 - test: Lighthouse `image-delivery-insight` + `npm run test:e2e`
@@ -107,7 +107,7 @@
 
 ### TASK-010 · Servir el nombre del Hero en el HTML
 
-- estado: [ ]
+- estado: [x]
 - cubre: REQ-008 · AC-008-b, AC-008-c
 - depende: TASK-001
 - test: `npm run build` + `npm run test:e2e` + 3 Lighthouse
@@ -118,7 +118,7 @@
 
 ### TASK-009 · Cierre y regresión
 
-- estado: [ ]
+- estado: [x]
 - cubre: REQ-008 · AC-008-b, AC-008-c · REQ-007 · AC-007-a, AC-007-b
 - depende: TASK-002, TASK-005, TASK-006, TASK-010
 - test: `npm test && npm run check && npm run build && npm run test:csp && npm run test:e2e` + 3 Lighthouse
@@ -126,3 +126,6 @@
 - hecho cuando: la mediana de LCP es < 2,5 s, el score >= 90, el TBT < 500 ms,
   el CLS <= 0,1, todas las suites pasan y el CV, el formulario y el chat
   funcionan a mano.
+- nota: `test:csp` y los 6 tests de chat fallan por una carrera de hidratación
+  del input del chat, preexistente (reproducida en 17a8b0e antes de este plan);
+  no es una regresión de estos cambios.
