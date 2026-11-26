@@ -13,7 +13,9 @@ export function ModalGrid({ title, items, onSelect }: ModalGridProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 sm:gap-5 xl:gap-6 pt-3 pb-6">
         {items.map((item, index) => {
           const isObj = item && typeof item === 'object';
-          const imageUrl = isObj ? (item as ModalItemData).image : null;
+          const imageUrl = isObj
+            ? ((item as ModalItemData).thumb ?? (item as ModalItemData).image)
+            : null;
           const itemTitle = isObj ? (item as ModalItemData).title : '';
 
           const isInteractive = Boolean(isObj && imageUrl);

@@ -10,6 +10,7 @@ import { ModalDetail } from './modal/ModalDetail';
 export interface ModalItemData {
   title?: string;
   image?: string;
+  thumb?: string;
   imageWidth?: number;
   imageHeight?: number;
   video?: string;

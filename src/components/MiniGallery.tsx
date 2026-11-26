@@ -109,7 +109,9 @@ export default function MiniGallery({
           >
             {items.slice(0, 7).map((item, index) => {
               const isObj = typeof item === 'object' && item !== null;
-              const imageUrl = isObj ? (item as ModalItemData).image : null;
+              const imageUrl = isObj
+                ? ((item as ModalItemData).thumb ?? (item as ModalItemData).image)
+                : null;
               const itemTitle = isObj ? (item as ModalItemData).title : '';
 
               return (

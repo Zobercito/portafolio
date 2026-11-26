@@ -50,7 +50,7 @@ export const education: Education[] = [
     institutionShort: 'UP - FIEC',
     institutionUrl: 'https://www.up.ac.pa/',
     facultyUrl: 'https://fiec.up.ac.pa/',
-    logo: '/img/UP-logo.png',
+    logo: '/img/UP-logo.webp',
     period: '2021 — Actualidad',
   },
 ];
@@ -59,6 +59,7 @@ export const projects: (ModalItemData | string)[] = [
   {
     title: 'Mi Portafolio Web',
     image: '/img/projects/Portfolio-poster.webp',
+    thumb: '/img/projects/Portfolio-poster-thumb.webp',
     video: '/img/projects/Portfolio.mp4',
     imageWidth: 1280,
     imageHeight: 720,
@@ -77,6 +78,7 @@ export const projects: (ModalItemData | string)[] = [
   {
     title: 'Adopty',
     image: '/img/projects/Adopty-poster.webp',
+    thumb: '/img/projects/Adopty-poster-thumb.webp',
     video: '/img/projects/Adopty.mp4',
     imageWidth: 1280,
     imageHeight: 720,
@@ -90,6 +92,7 @@ export const projects: (ModalItemData | string)[] = [
   {
     title: 'CodeStart FIEC',
     image: '/img/projects/CodeStart-poster.webp',
+    thumb: '/img/projects/CodeStart-poster-thumb.webp',
     video: '/img/projects/CodeStart.mp4',
     imageWidth: 1280,
     imageHeight: 720,
@@ -111,6 +114,7 @@ export const projects: (ModalItemData | string)[] = [
   {
     title: 'Archivero',
     image: '/img/projects/Archivero-poster.webp',
+    thumb: '/img/projects/Archivero-poster-thumb.webp',
     video: '/img/projects/Archivero.mp4',
     imageWidth: 1280,
     imageHeight: 720,
@@ -129,6 +133,7 @@ export const certificates: (ModalItemData | string)[] = [
   {
     title: 'Curso de Python e IA - Samsung Innovation Campus',
     image: '/certs/SIC_2023-Francisco_Gonzalez.webp',
+    thumb: '/certs/SIC_2023-Francisco_Gonzalez-thumb.webp',
     imageWidth: 1600,
     imageHeight: 1132,
     description:
@@ -145,6 +150,7 @@ export const certificates: (ModalItemData | string)[] = [
   {
     title: 'Curso Profesional de Python - Código Facilito',
     image: '/certs/CursoCodigoFacilito-FranciscoGonzalez.webp',
+    thumb: '/certs/CursoCodigoFacilito-FranciscoGonzalez-thumb.webp',
     imageWidth: 1600,
     imageHeight: 1130,
     description:
