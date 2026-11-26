@@ -10,6 +10,7 @@ export default function MiniVideo({ src, poster, className }: MiniVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [visible, setVisible] = useState(false);
   const [allowed, setAllowed] = useState(false);
+  const [active, setActive] = useState(false);
 
   useEffect(() => {
     setAllowed(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -25,9 +26,20 @@ export default function MiniVideo({ src, poster, className }: MiniVideoProps) {
     return () => observer.disconnect();
   }, []);
 
-  // El vídeo no se descarga hasta que la tarjeta entra en viewport. Antes se
-  // muestra el poster; con movimiento reducido no se carga nunca.
-  const source = visible && allowed ? src : undefined;
+  // La sección entra con una transición de ~750 ms. Cargar el mp4 en ese
+  // momento compite con el desplazamiento y produce un tirón; se espera a que
+  // la transición termine. Si el usuario se va antes, el timer se cancela.
+  useEffect(() => {
+    if (!visible || !allowed) {
+      setActive(false);
+      return;
+    }
+    const timer = setTimeout(() => setActive(true), 850);
+    return () => clearTimeout(timer);
+  }, [visible, allowed]);
+
+  // El vídeo no se descarga hasta que la tarjeta lleva un momento en viewport.
+  const source = active ? src : undefined;
 
   useEffect(() => {
     const el = videoRef.current;
