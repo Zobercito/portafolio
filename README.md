@@ -1,4 +1,4 @@
-# 🚀 Francisco González | Developer Portfolio 
+# 🚀 Francisco González | Developer Portfolio
 
 This is my professional portfolio, designed to be fast, minimalist, and highly functional. Built with **Astro 6**, **React 19**, and **Tailwind CSS 4**, it prioritizes performance and a seamless user experience through a modern SSR architecture.
 
@@ -32,7 +32,7 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
 │   ├── data/            # Static content and AI model configuration
 │   ├── hooks/           # Custom React logic (Streaming, State)
 │   ├── layouts/         # Base page structures
-│   ├── pages/           
+│   ├── pages/
 │   │   ├── api/         # SSR API Endpoints (Chat, Contact, Titles)
 │   │   └── index.astro  # Main Landing Page
 │   ├── scripts/         # Client-side vanilla JS utilities
@@ -46,15 +46,24 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
 
 ---
 
+## 📚 Documentation
+
+- [Rendimiento — plan, cambios y verificación](docs/rendimiento.md)
+- [Accesibilidad — auditoría WCAG 2.2 AA](docs/accesibilidad.md)
+
+---
+
 ## 🚀 Getting Started
 
 ### Prerequisites
+
 - **Node.js** (v22.12 or newer)
 - **npm** (the project pins npm via `packageManager`)
 
 ### Installation
 
 1. **Clone and Setup:**
+
    ```sh
    git clone https://github.com/your-username/portfolio.git
    cd portfolio
@@ -63,6 +72,7 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
 
 2. **Environment Variables:**
    Create a `.env` file in the root based on `.env.example`:
+
    ```env
    GROQ_API_KEY=your_api_key
    RESEND_API_KEY=your_api_key
@@ -71,14 +81,17 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
    PUBLIC_TURNSTILE_SITE_KEY=your_key
    TURNSTILE_SECRET_KEY=your_key
    ```
-   *Note: A mock Groq client is provided for local development if keys are missing.*
+
+   _Note: A mock Groq client is provided for local development if keys are missing._
 
 3. **Run Dev:**
+
    ```sh
    npm run dev
    ```
 
 4. **Verify:**
+
    ```sh
    npm run check
    npm test
@@ -119,10 +132,12 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
    `npm run smoke` is what checks that origin against the live response.
 
 5. **Smoke post-despliegue:**
+
    ```sh
    npm run smoke                                # contra https://zobercito.dev
    node scripts/smoke.mjs https://otra-url.dev  # contra otra instancia
    ```
+
    Comprueba la landing prerrenderizada con sus cabeceras de seguridad (si la CSP
    ya aplica, verifica que cada script inline del HTML está autorizado por su hash),
    los assets inmutables, `/api/config`, que `/api/chat` exija sesión y que

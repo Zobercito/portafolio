@@ -16,6 +16,7 @@
     "test:csp": "playwright test --config playwright.csp.config.ts",
     "smoke": "node scripts/smoke.mjs",
     "perf": "node scripts/perf-lighthouse.mjs",
+    "perf:experience": "node scripts/perf-experience.mjs",
     "eval": "node scripts/eval-prompt.mjs",
     "astro": "astro",
     "prepare": "husky install",
