@@ -152,7 +152,7 @@ export function ModalDetail({
                 <button
                   type="button"
                   onClick={onPrev}
-                  className="absolute left-0 inset-y-0 z-20 w-14 sm:w-16 xl:w-24 bg-gradient-to-r from-zinc-950/90 to-transparent flex items-center justify-start pl-2 sm:pl-3 opacity-70 hover:opacity-100 transition-opacity text-zinc-300 rounded-r-xl"
+                  className="absolute left-0 inset-y-0 z-20 w-14 sm:w-16 xl:w-24 bg-linear-to-r from-zinc-950/90 to-transparent flex items-center justify-start pl-2 sm:pl-3 opacity-70 hover:opacity-100 transition-opacity text-zinc-300 rounded-r-xl"
                   aria-label="Anterior"
                 >
                   <svg
@@ -173,7 +173,7 @@ export function ModalDetail({
                 <button
                   type="button"
                   onClick={onNext}
-                  className="absolute right-0 inset-y-0 z-20 w-14 sm:w-16 xl:w-24 bg-gradient-to-l from-zinc-950/90 to-transparent flex items-center justify-end pr-2 sm:pr-3 opacity-70 hover:opacity-100 transition-opacity text-zinc-300 rounded-l-xl"
+                  className="absolute right-0 inset-y-0 z-20 w-14 sm:w-16 xl:w-24 bg-linear-to-l from-zinc-950/90 to-transparent flex items-center justify-end pr-2 sm:pr-3 opacity-70 hover:opacity-100 transition-opacity text-zinc-300 rounded-l-xl"
                   aria-label="Siguiente"
                 >
                   <svg
