@@ -25,19 +25,18 @@ export interface Education {
 
 export const workExperience: WorkExperience[] = [
   {
-    title: 'Desarrollador de Software (Práctica Profesional)',
-    titleShort: 'Desarrollador (Práctica)',
+    title: 'Desarrollador de Software (Pasante)',
+    titleShort: 'Desarrollador (Pasante)',
     company: 'Inventario S.A.',
     companyUrl: 'https://www.inventario.design/',
     logo: '/img/inventario-logo.svg',
-    period: 'Ene 2026 – Mar 2026',
-    location: 'Panamá (Semirremoto)',
-    description:
-      'Diseñé herramientas internas Full-Stack para optimizar la gestión de datos mediante procesos automatizados, priorizando seguridad y eficiencia.',
+    period: 'Feb 2026 – Mar 2026',
+    location: 'Panamá',
+    description: 'Desarrollé tres herramientas internas durante la pasantía en Inventario S.A.',
     bullets: [
-      'Gestor de archivos privado con RBAC, JWT y Bcrypt (Next.js, Node.js, Prisma).',
-      'Scripts en Python para clasificación masiva de registros y gestión de contactos.',
-      'Interfaces adaptables de alto rendimiento con Astro y Tailwind CSS.',
+      'Desarrollé un gestor de archivos web (Next.js, Express, Prisma, PostgreSQL) con autenticación JWT, tres roles de usuario, versionado de archivos, papelera con borrado lógico, enlaces públicos con expiración y registro de actividad.',
+      'Construí un sistema de contactos con importación y exportación de CSV, segmentos por etiquetas y control de acceso por roles (administrador, editor y lector).',
+      'Escribí en Python un clasificador de correos por género y tipo de remitente, con interfaz de escritorio y 22 pruebas automáticas.',
     ],
   },
 ];
@@ -49,32 +48,13 @@ export const education: Education[] = [
     institution: 'Universidad de Panamá - FIEC',
     institutionShort: 'UP - FIEC',
     institutionUrl: 'https://www.up.ac.pa/',
-    facultyUrl: 'https://fiec.up.ac.pa/',
+    facultyUrl: 'https://www.up.ac.pa/',
     logo: '/img/UP-logo.webp',
-    period: '2021 — Actualidad',
+    period: '2021 — 2026 (graduación prevista: diciembre 2026)',
   },
 ];
 
 export const projects: (ModalItemData | string)[] = [
-  {
-    title: 'Mi Portafolio Web',
-    image: '/img/projects/Portfolio-poster.webp',
-    thumb: '/img/projects/Portfolio-poster-thumb.webp',
-    video: '/img/projects/Portfolio.mp4',
-    imageWidth: 1280,
-    imageHeight: 720,
-    description:
-      'Plataforma personal interactiva diseñada para centralizar mi trayectoria, certificaciones y proyectos. Cuenta con un diseño premium enfocado en la experiencia de usuario, integrando un chatbot inteligente con IA para consultas dinámicas sobre mi perfil profesional.',
-    url: 'https://github.com/Zobercito/portafolio',
-    skills: [
-      'Astro',
-      'React',
-      'Tailwind CSS',
-      'TypeScript',
-      'Cloudflare Workers',
-      'IA Integration',
-    ],
-  },
   {
     title: 'Adopty',
     image: '/img/projects/Adopty-poster.webp',
@@ -124,9 +104,70 @@ export const projects: (ModalItemData | string)[] = [
     demoUrl: 'https://zobercito.github.io/Archivero/',
     skills: ['React', 'TypeScript', 'Hono', 'PostgreSQL', 'Drizzle', 'S3', 'Docker', 'Playwright'],
   },
-  '',
-  '',
-  '', // 3 Placeholders remaining
+  {
+    title: 'Gestor de contactos',
+    image: '/img/projects/Gestor-poster.webp',
+    thumb: '/img/projects/Gestor-poster-thumb.webp',
+    imageWidth: 1280,
+    imageHeight: 720,
+    description:
+      'Sistema de contactos rehecho como proyecto propio, inspirado en mi práctica profesional: segmentos por etiquetas, notas, historial e importación y exportación de CSV, con control de acceso por roles. La demo en línea es estática, con datos simulados en el navegador; la aplicación completa corre con Laravel 12, Livewire y PostgreSQL en Docker.',
+    url: 'https://github.com/Zobercito/gestor-de-contactos',
+    demoUrl: 'https://zobercito.github.io/gestor-de-contactos/',
+    skills: ['Laravel', 'Livewire', 'PostgreSQL', 'Docker', 'CSV'],
+  },
+  {
+    title: 'AppPurge',
+    image: '/img/projects/AppPurge-poster.webp',
+    thumb: '/img/projects/AppPurge-poster-thumb.webp',
+    imageWidth: 1280,
+    imageHeight: 720,
+    description:
+      'Desinstalador interactivo de paquetes para Linux, escrito en Go. Busca programas instalados en APT, Pacman, Flatpak, Snap y AppImage, muestra qué se va a eliminar y desinstala con el gestor que corresponda, con revisión previa antes de borrar nada.',
+    url: 'https://github.com/Zobercito/apppurge',
+    skills: ['Go', 'Bubble Tea', 'TUI', 'APT', 'Pacman', 'Flatpak', 'Linux'],
+  },
+  {
+    title: 'BattLog',
+    image: '/img/projects/BattLog-poster.webp',
+    thumb: '/img/projects/BattLog-poster-thumb.webp',
+    imageWidth: 1280,
+    imageHeight: 720,
+    description:
+      'Daemon en Go para Linux que registra la batería y la telemetría del sistema (CPU, GPU, ventiladores, RAM y procesos) en sesiones mensuales con rotación automática de históricos, más un panel web de seguimiento. Se integra con systemd como servicio y temporizador.',
+    url: 'https://github.com/Zobercito/battlog',
+    skills: ['Go', 'Linux', 'systemd', 'Monitoreo', 'Logs'],
+  },
+  {
+    title: 'Emulador RF ESP32',
+    image: '/img/projects/EmuladorRF-poster.webp',
+    thumb: '/img/projects/EmuladorRF-poster-thumb.webp',
+    imageWidth: 1280,
+    imageHeight: 720,
+    description:
+      'Mando RF de 433 MHz de repuesto para el hub de ventiladores AeroCool H66F, construido por ingeniería inversa sobre un ESP32-C3 con MicroPython y un transmisor FS1000A. Levanta su propia red Wi-Fi con una interfaz web equivalente al mando físico.',
+    url: 'https://github.com/Zobercito/aerocool-h66f-remote-emulator',
+    skills: ['ESP32-C3', 'MicroPython', 'RF 433 MHz', 'FS1000A', 'Wi-Fi', 'Electrónica'],
+  },
+  {
+    title: 'Mi Portafolio Web',
+    image: '/img/projects/Portfolio-poster.webp',
+    thumb: '/img/projects/Portfolio-poster-thumb.webp',
+    video: '/img/projects/Portfolio.mp4',
+    imageWidth: 1280,
+    imageHeight: 720,
+    description:
+      'Plataforma personal interactiva diseñada para centralizar mi trayectoria, certificaciones y proyectos. Cuenta con un diseño premium enfocado en la experiencia de usuario, integrando un chatbot inteligente con IA para consultas dinámicas sobre mi perfil profesional.',
+    url: 'https://github.com/Zobercito/portafolio',
+    skills: [
+      'Astro',
+      'React',
+      'Tailwind CSS',
+      'TypeScript',
+      'Cloudflare Workers',
+      'IA Integration',
+    ],
+  },
 ];
 
 export const certificates: (ModalItemData | string)[] = [
@@ -305,15 +346,8 @@ export const certificates: (ModalItemData | string)[] = [
     imageWidth: 1600,
     imageHeight: 1132,
     description:
-      'Certificación de 280 horas de formación técnica avanzada en Python e Inteligencia Artificial. Mi formación se centró en el desarrollo de software full-stack, análisis estadístico y la creación de modelos de Machine Learning y Deep Learning para la resolución de problemas reales y de alto impacto.',
-    skills: [
-      'Python',
-      'Inteligencia Artificial',
-      'Machine Learning',
-      'Deep Learning',
-      'Análisis Estadístico',
-      'Desarrollo Full-stack',
-    ],
+      'Certificación de 280 horas en Programación en Python e Inteligencia Artificial (Samsung Innovation Campus, 2023). Formación en Python aplicado y fundamentos de IA; Pandas y NumPy quedaron en nivel de formación, sin proyectos públicos que los respalden todavía.',
+    skills: ['Python', 'Inteligencia Artificial', 'Pandas (formación)', 'NumPy (formación)'],
   },
   {
     title: 'Curso Profesional de Python - Código Facilito',
@@ -349,6 +383,14 @@ export const stackIcons = [
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
   },
   {
+    name: 'Go',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg',
+  },
+  {
+    name: 'PHP',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg',
+  },
+  {
     name: 'Astro',
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/astro/astro-original.svg',
   },
@@ -357,33 +399,44 @@ export const stackIcons = [
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
   },
   {
-    name: 'HTML',
-    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg',
+    name: 'Next.js',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
   },
-  { name: 'CSS', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg' },
   {
     name: 'Tailwind CSS',
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg',
-  },
-  {
-    name: 'Vite',
-    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vite/vite-original.svg',
   },
   {
     name: 'Node.js',
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
   },
   {
-    name: 'Docker',
-    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    name: 'Laravel',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg',
+  },
+  {
+    name: 'Supabase',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg',
+  },
+  {
+    name: 'PostgreSQL',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
   },
   {
     name: 'Prisma',
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg',
   },
   {
-    name: 'PostgreSQL',
-    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    name: 'Docker',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+  },
+  {
+    name: 'GitHub Actions',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/githubactions/githubactions-original.svg',
+  },
+  {
+    name: 'Playwright',
+    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/playwright/playwright-original.svg',
   },
   { name: 'Git', url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg' },
   {
@@ -393,9 +446,5 @@ export const stackIcons = [
   {
     name: 'Linux',
     url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg',
-  },
-  {
-    name: 'Bash',
-    url: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bash/bash-original.svg',
   },
 ];
