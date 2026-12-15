@@ -6,7 +6,7 @@ This is my professional portfolio, designed to be fast, minimalist, and highly f
 
 ## ✨ Key Features
 
-- 🤖 **AI MiniChat:** An interactive assistant supporting multiple models (including **GPT OSS 20B** and **Llama 3**) to answer questions about my professional background.
+- 🤖 **AI MiniChat:** An interactive assistant supporting multiple models (**GPT OSS 120B** and **Qwen 3.8 27B**) to answer questions about my professional background.
 - ⚡ **Extreme Performance:** Powered by **Astro 6** and **Tailwind 4** for lightning-fast builds and zero-JS by default (where possible).
 - 📂 **Data-Driven:** All content (experience, projects, education) is decoupled from the UI, living in `src/data/` for easy updates.
 - 🎨 **Premium UI/UX:** Native dark mode, glassmorphism effects, and syntax highlighting for code snippets in chat.
